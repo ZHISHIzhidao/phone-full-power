@@ -77,6 +77,8 @@ jobs:
           fi
 
       - name: Build signed APK
+        env:
+          VERSION_NAME: ${{ steps.v.outputs.version }}
         run: bash scripts/build.sh
 
       - name: Upload APK artifact
